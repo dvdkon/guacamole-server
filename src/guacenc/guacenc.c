@@ -40,6 +40,8 @@ int main(int argc, char* argv[]) {
     int width = GUACENC_DEFAULT_WIDTH;
     int height = GUACENC_DEFAULT_HEIGHT;
     int bitrate = GUACENC_DEFAULT_BITRATE;
+    char out_path[4096] = "";
+    int out_path_len = 0;
 
     /* Parse arguments */
     int opt;
@@ -59,6 +61,11 @@ int main(int argc, char* argv[]) {
                 guacenc_log(GUAC_LOG_ERROR, "Invalid bitrate.");
                 goto invalid_options;
             }
+        }
+
+        /* -o: Output filename */
+        else if (opt == 'o') {
+            out_path_len = strlcpy(out_path, optarg, sizeof(out_path));
         }
 
         /* -f: Force */
@@ -100,6 +107,14 @@ int main(int argc, char* argv[]) {
     guacenc_log(GUAC_LOG_INFO, "Video will be encoded at %ix%i "
             "and %i bps.", width, height, bitrate);
 
+    /* We can only process multiple files if we're allowed to pick the output
+     * path for each one. */
+    if (out_path[0] != '\0' && argc > 1) {
+        guacenc_log(GUAC_LOG_ERROR,
+                "Cannot specify output path when encoding multiple files.");
+        return 1;
+    }
+
     /* Encode all input files */
     for (i = optind; i < argc; i++) {
 
@@ -107,11 +122,11 @@ int main(int argc, char* argv[]) {
         const char* path = argv[i];
 
         /* Generate output filename */
-        char out_path[4096];
-        int len = snprintf(out_path, sizeof(out_path), "%s.m4v", path);
+        if(out_path[0] == '\0')
+            out_path_len = snprintf(out_path, sizeof(out_path), "%s.m4v", path);
 
         /* Do not write if filename exceeds maximum length */
-        if (len >= sizeof(out_path)) {
+        if (out_path_len >= sizeof(out_path)) {
             guacenc_log(GUAC_LOG_ERROR, "Cannot write output file for \"%s\": "
                     "Name too long", path);
             continue;
@@ -147,6 +162,7 @@ invalid_options:
     fprintf(stderr, "USAGE: %s"
             " [-s WIDTHxHEIGHT]"
             " [-r BITRATE]"
+            " [-o OUTPUT]"
             " [-f]"
             " [FILE]...\n", argv[0]);
 

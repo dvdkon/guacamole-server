@@ -25,6 +25,7 @@ guacenc \- Guacamole video encoder
 .B guacenc
 [\fB-s\fR \fIWIDTH\fRx\fIHEIGHT\fR]
 [\fB-r\fR \fIBITRATE\fR]
+[\fB-o\fR \fIOUTPUT\fR]
 [\fB-f\fR]
 [\fIFILE\fR]...
 .
@@ -38,13 +39,17 @@ is essentially an implementation of a Guacamole client which accepts
 its input from files instead of a network connection, and renders directly to
 video instead of to the user's screen.
 .P
-Each \fIFILE\fR specified will be encoded as MPEG-4 video to a new
-file named \fIFILE\fR.m4v, encoded according to the other options specified. By
-default, the output video will be \fI640\fRx\fI480\fR pixels, and will be saved
-with a bitrate of \fI2000000\fR bits per second (2 Mbps). These defaults can be
+By default, each \fIFILE\fR specified will be encoded as MPEG-4 video to a new
+file named \fIFILE\fR.m4v, encoded according to the other options specified.
+The output video will be \fI640\fRx\fI480\fR pixels, and will be saved with a
+bitrate of \fI2000000\fR bits per second (2 Mbps). These defaults can be
 overridden with the \fB-s\fR and \fB-r\fR options respectively. Existing files
 will not be overwritten; the encoding process for any input file will be
 aborted if it would result in overwriting an existing file.
+.P
+When the \fB-o\fR option is specified, only one \fIFILE\fR may be passed, and
+that file will be encoded to \fIOUTPUT\fR, with the container format chosen by
+the extension given.
 .P
 Guacamole acquires a write lock on recordings as they are being written. By
 default,
