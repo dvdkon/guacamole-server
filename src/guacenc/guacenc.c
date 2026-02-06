@@ -42,10 +42,11 @@ int main(int argc, char* argv[]) {
     int bitrate = GUACENC_DEFAULT_BITRATE;
     char out_path[4096] = "";
     int out_path_len = 0;
+    const char *encoder = "mpeg4";
 
     /* Parse arguments */
     int opt;
-    while ((opt = getopt(argc, argv, "s:r:f")) != -1) {
+    while ((opt = getopt(argc, argv, "s:r:o:e:f")) != -1) {
 
         /* -s: Dimensions (WIDTHxHEIGHT) */
         if (opt == 's') {
@@ -66,6 +67,11 @@ int main(int argc, char* argv[]) {
         /* -o: Output filename */
         else if (opt == 'o') {
             out_path_len = strlcpy(out_path, optarg, sizeof(out_path));
+        }
+
+        /* -e: Video encoder */
+        else if (opt == 'e') {
+            encoder = optarg;
         }
 
         /* -f: Force */
@@ -109,7 +115,7 @@ int main(int argc, char* argv[]) {
 
     /* We can only process multiple files if we're allowed to pick the output
      * path for each one. */
-    if (out_path[0] != '\0' && argc > 1) {
+    if (out_path[0] != '\0' && argc - optind > 1) {
         guacenc_log(GUAC_LOG_ERROR,
                 "Cannot specify output path when encoding multiple files.");
         return 1;
@@ -133,7 +139,7 @@ int main(int argc, char* argv[]) {
         }
 
         /* Attempt encoding, log granular success/failure at debug level */
-        if (guacenc_encode(path, out_path, "mpeg4",
+        if (guacenc_encode(path, out_path, encoder,
                     width, height, bitrate, force)) {
             failures++;
             guacenc_log(GUAC_LOG_DEBUG,
@@ -163,6 +169,7 @@ invalid_options:
             " [-s WIDTHxHEIGHT]"
             " [-r BITRATE]"
             " [-o OUTPUT]"
+            " [-e ENCODER]"
             " [-f]"
             " [FILE]...\n", argv[0]);
 

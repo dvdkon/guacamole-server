@@ -26,6 +26,7 @@ guacenc \- Guacamole video encoder
 [\fB-s\fR \fIWIDTH\fRx\fIHEIGHT\fR]
 [\fB-r\fR \fIBITRATE\fR]
 [\fB-o\fR \fIOUTPUT\fR]
+[\fB-e\fR \fIENCODER\fR]
 [\fB-f\fR]
 [\fIFILE\fR]...
 .
@@ -50,6 +51,10 @@ aborted if it would result in overwriting an existing file.
 When the \fB-o\fR option is specified, only one \fIFILE\fR may be passed, and
 that file will be encoded to \fIOUTPUT\fR, with the container format chosen by
 the extension given.
+.P
+The \fB-e\fR option may be specified to pick an encoder supported by FFmpeg
+instead of he default "mpeg4". Please note that you might also need to specify
+\fB-o\fR with a compatible container format's extension.
 .P
 Guacamole acquires a write lock on recordings as they are being written. By
 default,
