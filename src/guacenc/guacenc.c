@@ -151,9 +151,11 @@ int main(int argc, char* argv[]) {
     }
 
     /* Warn if at least one file failed */
-    if (failures != 0)
+    if (failures != 0) {
         guacenc_log(GUAC_LOG_WARNING, "Encoding failed for %i of %i file(s).",
                 failures, total_files);
+        return 2;
+    }
 
     /* Notify of success */
     else
