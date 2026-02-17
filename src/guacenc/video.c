@@ -30,6 +30,7 @@
 #endif
 #include <libavutil/common.h>
 #include <libavutil/imgutils.h>
+#include <libavutil/opt.h>
 #include <libswscale/swscale.h>
 #include <guacamole/client.h>
 #include <guacamole/mem.h>
@@ -46,7 +47,7 @@
 #include <unistd.h>
 
 guacenc_video* guacenc_video_alloc(const char* path, const char* codec_name,
-        int width, int height, int bitrate) {
+        int width, int height, int bitrate, const char* codec_opts) {
 
     const AVOutputFormat *container_format;
     AVFormatContext *container_format_context;
@@ -86,6 +87,9 @@ guacenc_video* guacenc_video_alloc(const char* path, const char* codec_name,
                     height, /*gop size*/ 10, /*qmax*/ 31, /*qmin*/ 2,
                     /*pix fmt*/ AV_PIX_FMT_YUV420P,
                     /*time base*/ (AVRational) { 1, GUACENC_VIDEO_FRAMERATE });
+
+    /* Set option using libav's convenience function */
+    av_set_options_string(avcodec_context, codec_opts, "=", ",");
 
     if (avcodec_context == NULL) {
         guacenc_log(GUAC_LOG_ERROR, "Failed to allocate context for "

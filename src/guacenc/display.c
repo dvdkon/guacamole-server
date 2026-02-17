@@ -85,10 +85,11 @@ cairo_operator_t guacenc_display_cairo_operator(guac_composite_mode mask) {
 }
 
 guacenc_display* guacenc_display_alloc(const char* path, const char* codec,
-        int width, int height, int bitrate) {
+        int width, int height, int bitrate, const char* codec_opts) {
 
     /* Prepare video encoding */
-    guacenc_video* video = guacenc_video_alloc(path, codec, width, height, bitrate);
+    guacenc_video* video = guacenc_video_alloc(
+            path, codec, width, height, bitrate, codec_opts);
     if (video == NULL)
         return NULL;
 

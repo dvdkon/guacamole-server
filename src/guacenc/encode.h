@@ -48,6 +48,9 @@
  *     The desired overall bitrate of the resulting encoded video, in bits per
  *     second.
  *
+ * @param codec_opts
+ *     Options for the codec as a comma-separated list of key=value pairs.
+ *
  * @param force
  *     Perform the encoding, even if the input file appears to be an
  *     in-progress recording (has an associated lock).
@@ -57,7 +60,8 @@
  *     the video.
  */
 int guacenc_encode(const char* path, const char* out_path, const char* codec,
-        int width, int height, int bitrate, bool force);
+        int width, int height, int bitrate, const char* codec_opts,
+        bool force);
 
 #endif
 

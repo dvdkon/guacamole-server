@@ -149,12 +149,15 @@ int guacenc_display_flatten(guacenc_display* display);
  *     The desired overall bitrate of the resulting encoded video, in bits per
  *     second.
  *
+ * @param codec_opts
+ *     Options for the codec as a comma-separated list of key=value pairs.
+ *
  * @return
  *     The newly-allocated Guacamole video encoder display, or NULL if the
  *     display could not be allocated.
  */
 guacenc_display* guacenc_display_alloc(const char* path, const char* codec,
-        int width, int height, int bitrate);
+        int width, int height, int bitrate, const char* codec_opts);
 
 /**
  * Frees all memory associated with the given Guacamole video encoder display,

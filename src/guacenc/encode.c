@@ -85,7 +85,8 @@ static int guacenc_read_instructions(guacenc_display* display,
 }
 
 int guacenc_encode(const char* path, const char* out_path, const char* codec,
-        int width, int height, int bitrate, bool force) {
+        int width, int height, int bitrate, const char *codec_opts,
+        bool force) {
 
     /* Open input file */
     int fd = open(path, O_RDONLY);
@@ -123,7 +124,7 @@ int guacenc_encode(const char* path, const char* out_path, const char* codec,
 
     /* Allocate display for encoding process */
     guacenc_display* display = guacenc_display_alloc(out_path, codec,
-            width, height, bitrate);
+            width, height, bitrate, codec_opts);
     if (display == NULL) {
         close(fd);
         return 1;

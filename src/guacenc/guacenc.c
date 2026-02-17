@@ -43,10 +43,11 @@ int main(int argc, char* argv[]) {
     char out_path[4096] = "";
     int out_path_len = 0;
     const char *encoder = "mpeg4";
+    const char *encoder_opts = "";
 
     /* Parse arguments */
     int opt;
-    while ((opt = getopt(argc, argv, "s:r:o:e:f")) != -1) {
+    while ((opt = getopt(argc, argv, "s:r:o:e:O:f")) != -1) {
 
         /* -s: Dimensions (WIDTHxHEIGHT) */
         if (opt == 's') {
@@ -72,6 +73,11 @@ int main(int argc, char* argv[]) {
         /* -e: Video encoder */
         else if (opt == 'e') {
             encoder = optarg;
+        }
+
+        /* -O: Encoder options */
+        else if (opt == 'O') {
+            encoder_opts = optarg;
         }
 
         /* -f: Force */
@@ -140,7 +146,7 @@ int main(int argc, char* argv[]) {
 
         /* Attempt encoding, log granular success/failure at debug level */
         if (guacenc_encode(path, out_path, encoder,
-                    width, height, bitrate, force)) {
+                    width, height, bitrate, encoder_opts, force)) {
             failures++;
             guacenc_log(GUAC_LOG_DEBUG,
                     "%s was NOT successfully encoded.", path);
@@ -172,6 +178,7 @@ invalid_options:
             " [-r BITRATE]"
             " [-o OUTPUT]"
             " [-e ENCODER]"
+            " [-O ENCODER_OPTS]"
             " [-f]"
             " [FILE]...\n", argv[0]);
 

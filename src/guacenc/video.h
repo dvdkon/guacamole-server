@@ -126,9 +126,12 @@ typedef struct guacenc_video {
  * @param bitrate
  *     The desired overall bitrate of the resulting encoded video, in bits per
  *     second.
+ *
+ * @param codec_opts
+ *     Options for the codec as a comma-separated list of key=value pairs.
  */
 guacenc_video* guacenc_video_alloc(const char* path, const char* codec_name,
-        int width, int height, int bitrate);
+        int width, int height, int bitrate, const char* codec_opts);
 
 /**
  * Advances the timeline of the encoding process to the given timestamp, such
